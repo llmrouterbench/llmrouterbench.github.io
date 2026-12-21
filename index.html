@@ -3356,6 +3356,127 @@ function venueLabel(name){
   <script>
 "use strict";
 
+// Maintainer-reviewed submissions live outside results.js, which import_paper.py regenerates.
+// Issue #8, v1.0.1 • 5 seeds × 14 configurations × 3,738 test queries.
+// Means use the dataset order in data.cost.datasets. Gains use unrounded results.
+{
+  const name = "JiuwenRouter";
+  const code = "https://github.com/YiZhengBJ/JiuwenRouter-LLMRouterBench";
+  sources[name] = {
+    venue: "Huawei", version: "v1.0.1", code, issue: github + "/issues/8",
+    release: code + "/releases/tag/v1.0.1", encoder: "MiniLM-L6-v2",
+    verified: true
+  };
+  // Huawei symbol from https://simpleicons.org/?q=huawei
+  marks[name] = ["#C8102E", '<path d="M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zm.08-.78C6.49 15.63.21 12.28.21 12.28c-.15.46-.2.9-.21 1.3v.07c0 1.07.4 1.82.4 1.82.8 1.69 2.34 2.2 2.34 2.2.7.3 1.4.31 1.4.31.12.02 4.4 0 5.54 0 .05 0 .08-.05.08-.05v-.06c0-.03-.03-.05-.03-.05zM9.06 3.19a3.42 3.42 0 00-2.57 3.15v.41c.03.6.16 1.05.16 1.05.66 2.9 3.86 7.65 4.55 8.65.05.05.1.03.1.03a.1.1 0 00.06-.1c1.06-10.6-1.11-13.42-1.11-13.42-.32.02-1.19.23-1.19.23zm8.299 2.27s-.49-1.8-2.44-2.28c0 0-.57-.14-1.17-.22 0 0-2.18 2.81-1.12 13.43.01.07.06.08.06.08.07.03.1-.03.1-.03.72-1.03 3.9-5.76 4.55-8.64 0 0 .36-1.4.02-2.34zm-2.92 13.07s-.07 0-.09.05c0 0-.01.07.03.1.7.51 2.85 2 3.88 2.3 0 0 .16.05.43.06h.14c.69-.02 1.9-.37 3-2.26l-7.4-.25zm7.83-8.41c.14-2.06-1.94-3.97-1.94-3.98 0 0-3.85 4.66-6.67 10.8 0 0-.03.08.02.13l.04.01h.06c1.06-.53 5.46-2.77 7.28-4.54 0 0 1.15-.93 1.21-2.42zm1.52 2.14s-6.28 3.37-9.52 5.55c0 0-.05.04-.03.11 0 0 .03.06.07.06 1.16 0 5.56 0 5.67-.02 0 0 .57-.02 1.27-.29 0 0 1.56-.5 2.37-2.27 0 0 .73-1.45.17-3.14z"/>'];
+  const configurations = [
+    {"config":"Quality","avg":69.77,"total":119.5,"scores":[87.78,82.16,85.68,34.8,84.33,26.6,88.47,59.68,79.38,68.81],"costs":[1.36,1.43,17.66,16.5,2.35,40.28,10.58,6.98,6.92,15.43]},
+    {"config":"λ=0.85","avg":69.51,"total":106.54,"scores":[87.78,82.16,85.8,34.93,84.33,26.23,88,59.41,78.63,67.86],"costs":[1.36,1.43,17.62,10.74,2.35,38.97,7.58,5.88,5.4,15.23]},
+    {"config":"λ=1.25","avg":68.95,"total":92.47,"scores":[87.78,82.16,85.68,33.07,84.33,24.2,87.58,59.31,78.5,66.9],"costs":[1.36,1.43,17.56,7.83,2.35,31.53,5.83,5.1,4.42,15.07]},
+    {"config":"λ=1.65","avg":68.37,"total":73.97,"scores":[87.78,82.16,85.68,33.6,84.33,18.3,86.96,59.28,78.72,66.9],"costs":[1.36,1.43,17.42,5.98,2.35,17.77,4.73,4.42,3.62,14.89]},
+    {"config":"λ=2","avg":67.63,"total":62.61,"scores":[87.78,82.16,85.36,32.27,84.67,13.61,86.42,58.6,78.5,66.9],"costs":[1.36,1.43,17.23,5.07,2.32,9.66,3.93,3.9,3,14.71]},
+    {"config":"λ=2.3","avg":67.07,"total":55.33,"scores":[87.78,82.16,84.48,31.07,84.33,11.54,86.04,58.17,78.01,67.14],"costs":[1.36,1.43,16.23,4.44,2.3,5.52,3.38,3.42,2.6,14.64]},
+    {"config":"λ=2.55","avg":66.76,"total":50.53,"scores":[87.78,82.16,83.72,30.13,84.33,10.86,85.91,57.69,77.88,67.14],"costs":[1.36,1.43,14.43,4.09,2.3,4.05,2.99,3.01,2.33,14.54]},
+    {"config":"λ=2.8","avg":66.42,"total":45.62,"scores":[87.78,82.16,82.02,30.13,84.33,9.94,85.6,57.4,77.74,67.14],"costs":[1.36,1.43,11.87,3.89,2.3,3.09,2.53,2.65,2.06,14.44]},
+    {"config":"λ=3.05","avg":66.25,"total":42.03,"scores":[87.78,82.16,81.07,30.27,84.33,9.54,85.4,57.18,77.39,67.38],"costs":[1.36,1.43,10.15,3.71,2.3,2.39,2.23,2.32,1.79,14.35]},
+    {"config":"λ=3.3","avg":65.91,"total":39.33,"scores":[87.78,82.16,79.37,29.87,84.33,9.32,85.18,56.92,77.08,67.14],"costs":[1.36,1.43,8.78,3.43,2.3,2.14,2,2.01,1.62,14.26]},
+    {"config":"λ=3.6","avg":65.73,"total":36.7,"scores":[87.78,82.16,78.17,29.87,84.33,9.07,84.93,56.81,76.99,67.14],"costs":[1.36,1.43,7.39,3.28,2.3,1.9,1.75,1.66,1.46,14.17]},
+    {"config":"λ=4","avg":65.51,"total":34.07,"scores":[87.78,82.16,77.41,29.33,84.33,8.95,84.84,56.7,76.68,66.9],"costs":[1.36,1.43,5.97,3.04,2.3,1.75,1.49,1.32,1.31,14.11]},
+    {"config":"λ=4.6","avg":65.22,"total":31.51,"scores":[87.78,82.16,77.03,28.4,84.33,8.89,84.78,56.15,76.24,66.43],"costs":[1.36,1.43,4.97,2.72,2.3,1.58,1.24,0.91,1.19,13.82]},
+    {"config":"λ=5.4","avg":64.75,"total":29.29,"scores":[87.78,82.16,75.96,26.27,84.33,8.73,84.71,55.65,75.93,65.95],"costs":[1.36,1.43,4.43,2.31,2.3,1.45,1.04,0.59,1.04,13.35]}
+  ];
+  data.cost.records.push(...configurations.map(row => ({name, group:"routers", ...row})));
+  // The shared Pareto frontier is recalculated after all submissions load.
+  data.cost.metrics = {
+    [name]: {perfGain: 5.78, costSave: 66.54, paretoDist: null},
+    ...data.cost.metrics
+  };
+}
+
+function resultLinks(name, full=false) {
+  const s = sources[name];
+  if (!s?.issue) return references(name, full);
+  const links = [
+    [s.issue, "issue", t("Submission", "投稿记录")],
+    [s.code, "github", "GitHub"]
+  ];
+  return `<div class="ref-links${full ? ' text-links' : ''}">${links.map(([url, glyph, label]) =>
+    `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name} · ${label}" data-tip="${label}" title="${label}">${icon(glyph,17)}${full ? label : ""}</a>`
+  ).join("")}</div>`;
+}
+</script>
+  <script>
+"use strict";
+
+// Numbers extracted from the vector markers in LLMRouterBench Figure 7 (paper p. 9).
+// Coordinates are [cost in USD, AvgAcc in percent]. The paper's tables contain just
+// 21 of the 101 Avengers-Pro settings. Use the reconstructed series only for
+// estimated ParetoDist, never for the budget picker or per-dataset results.
+{
+  const original = {
+    "models": [
+      [70.562729,47.272113], [59.5966459,57.861778], [4.9968207,44.4063803], [9.0542029,53.1123778], [32.8785541,47.8361715],
+      [229.8920767,60.7967779], [62.898304,55.6083714], [125.6037122,65.958375], [18.0382748,52.4679166], [14.0177065,44.5725739],
+      [14.3701298,54.5885077], [6.9261282,55.7386215], [36.4270912,57.6491413]
+    ],
+    "OpenRouter": [[82.3100437,49.6693713]],
+    "HybridLLM": [[18.6487173,57.5589517]],
+    "FrugalGPT": [[59.1495613,59.7088373]],
+    "RouteLLM": [[111.2602808,67.6691116]],
+    "GraphRouter": [[6.9384683,56.9789832],[43.289237,59.6988387],[150.3220776,67.7884056]],
+    "Avengers-Pro": [
+      [2.228365,45.5286004], [2.3277557,48.6251476], [2.4977498,50.8150131], [2.6499885,52.0565901], [3.1353454,53.8348045],
+      [3.3971386,54.3635859], [3.5182373,54.7705872], [3.5227964,54.8046454], [3.9292264,55.8949149], [4.3876887,57.2368426],
+      [4.4022234,57.2858679], [4.4090517,57.2636821], [4.4110802,57.2972027], [4.4118436,57.304168], [4.5673866,57.5187308],
+      [4.5675853,57.5320623], [4.5709628,57.5156437], [4.5754173,57.5074497], [4.5780524,57.5402025], [4.6005029,57.558994],
+      [5.3728954,57.7901021], [5.4460084,57.8061252], [6.294536,58.0783489], [6.3713402,58.1963969], [6.5156737,58.1816178],
+      [7.2045697,58.4621776], [8.6386604,59.0755333], [8.6885387,59.0081618], [8.8098152,59.0074668], [10.7193499,59.6606471],
+      [11.1312695,59.7027303], [11.3547181,59.7628985], [11.4995221,59.8377267], [12.1849674,59.9576177], [13.7917292,60.3660272],
+      [14.4357138,60.3770443], [14.9132595,60.4504239], [21.64813,60.9116592], [29.3031875,61.315725], [38.1665397,61.8078007],
+      [45.0450586,62.2171864], [46.0062777,62.2270564], [48.51636,62.4585447], [50.0854672,62.7161218], [53.8697368,62.9255375],
+      [55.8630085,63.0440865], [57.0645428,63.2433174], [57.5449432,63.2515037], [59.8770947,63.3917413], [60.9562233,63.7132669],
+      [62.7475348,63.7117982], [64.7174881,64.150669], [65.3155261,64.1476817], [68.3932174,64.3049484], [68.48212,64.3508291],
+      [68.9001987,64.3922826], [71.8725704,64.569462], [72.5714525,64.6728384], [74.3642489,64.8467983], [74.8978947,64.9130582],
+      [78.167926,65.2702028], [80.2612889,65.4145604], [82.7077737,65.5623565], [84.1899233,65.7245112], [85.7866152,66.144314],
+      [87.3431954,66.2123824], [88.5904463,66.2252128], [89.0729172,66.2509888], [92.5316078,66.6210079], [92.9095537,66.6041881],
+      [95.2066126,66.7886245], [96.8424334,67.0140038], [97.1561127,67.0200783], [97.5238738,67.0436137], [99.2434526,67.0554708],
+      [99.7059512,67.0764893], [100.2920267,67.3307451], [102.0802431,67.4616945], [103.279477,67.7357708], [103.6218911,67.7483632],
+      [104.4147787,67.8735683], [105.1663625,68.1146175], [105.7392835,68.3116194], [108.0603092,68.3442396], [109.8893274,68.4426744],
+      [110.1383635,68.4014321], [110.5395233,68.4063795], [110.9641687,68.4315642], [113.9073454,68.3638298], [114.6877687,68.4199375],
+      [116.0149713,68.4841662], [122.112884,68.521684], [122.2517904,68.5232257], [122.3708083,68.545304], [123.4507106,68.5635426],
+      [123.6190839,68.5803816], [124.3800996,68.5614], [125.6758695,68.5882242], [125.808481,68.5895086], [128.813352,68.6268344],
+      [132.9768641,68.5767435]
+    ]
+  };
+
+  // All selected points use the same axis ranges, regardless of UI filters.
+  function distances(points) {
+    const all = Object.values(points).flat().sort((a,b) => a[0]-b[0] || b[1]-a[1]);
+    const frontier = [];
+    for (const point of all) {
+      if (!frontier.length || point[1] > frontier[frontier.length-1][1]) frontier.push(point);
+    }
+    const scores = all.map(p => p[1]);
+    const dx = all[all.length-1][0] - all[0][0] || 1;
+    const dy = Math.max(...scores) - Math.min(...scores) || 1;
+    const distance = ([x,y]) => Math.min(...frontier.map(([a,b]) => Math.abs(x-a)/dx + Math.abs(y-b)/dy));
+    return Object.fromEntries(Object.entries(points).filter(([name]) => name !== "models")
+      .map(([name,rows]) => [name, Number((rows.reduce((sum,p) => sum + distance(p), 0) / rows.length).toFixed(3))]));
+  }
+
+  const points = {...original};
+  for (const r of data.cost.records) {
+    if (r.group !== "routers" || Object.hasOwn(original, r.name)) continue;
+    (points[r.name] ??= []).push([r.total, r.avg]);
+  }
+  for (const [name, value] of Object.entries(distances(points))) {
+    data.cost.metrics[name].paretoDist = value;
+  }
+}
+</script>
+  <script>
+"use strict";
+
 // Landing hero: queries stream into a router, which dispatches each one to a flagship model.
 // Dispatch odds follow the paper's per-dataset scores (Performance–Cost track), so the flow
 // reflects real complementary strengths. Drawn as a monochrome line diagram: navy strokes,
@@ -3367,7 +3488,8 @@ let heroRun = null;
 
 function heroSection(){
   const n=data.cost.records.filter(r=>r.group==="models").length+data.performance.records.filter(r=>r.group==="models").length;
-  const stats=[[n,t("LLMs","个模型")],[21,t("datasets","个数据集")],[10,t("routing baselines","种路由基线")],["400K+",t("instances","条样本")],["1.8B","tokens"]];
+  const methods = new Set([...data.performance.records,...data.cost.records].filter(r=>r.group==="routers").map(r=>r.name));
+  const stats=[[n,t("LLMs","个模型")],[21,t("datasets","个数据集")],[methods.size,t("routing methods","种路由方法")],["400K+",t("instances","条样本")],["1.8B","tokens"]];
   $("hero").innerHTML=`<canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <div class="hero-copy">
@@ -3620,7 +3742,7 @@ function defs(){
     avg:"AvgAcc",
     total:t("Cost","成本"),
     gainR:"Gain@R", gainB:"Gain@B", gapO:"Gap@O",
-    perfGain:"PerfGain", costSave:"CostSave",paretoDist:"ParetoDist",
+    perfGain:"PerfGain", costSave:"CostSave",paretoDist:t("ParetoDist (est.)","ParetoDist 估算"),
     rank:"#",name:state.group==="routers"?t("Router","路由方法"):state.group==="references"?t("Reference","参照项"):t("Model","模型"),
     sources:t("Links","链接"),profile:t("Dataset scores","分数据集得分"),
   };
@@ -3642,7 +3764,7 @@ function metricNotes(){
     gapO:t("Relative gap to Oracle, per dataset, then averaged. Lower is better.","与 Oracle 的相对差距，逐数据集计算后取平均，越低越好。"),
     perfGain:t(`Accuracy gain of θ* over Best Single (${B}).`,`θ* 相对 Best Single（${B}）的准确率提升。`),
     costSave:t(`Cost saved by the cheapest configuration at least as accurate as Best Single (${B}). A dash means none is.`,`准确率不低于 Best Single（${B}）的最便宜配置所节省的成本；横线表示没有达标配置。`),
-    paretoDist:t("Mean normalized L1 distance of the configurations to the Pareto frontier. Lower is better.","各配置到帕累托前沿的平均归一化 L1 距离，越低越好。"),
+    paretoDist:t("Estimated from Figure 7 and verified submissions, using the common Pareto frontier. Lower is better.","根据论文图 7 和已核验投稿，按同一条帕累托前沿估算。越低越好。"),
     profile:t("One bar per dataset, in paper order. Select a row for values.","每根柱对应一个数据集，顺序与论文一致。点击该行查看数值。")
   };
 }
@@ -3661,18 +3783,24 @@ function heading(k){
   </th>`;
 }
 function metric(r,k){
-  if(k==="sources")return references(r.name);
+  if(k==="sources")return resultLinks(r.name);
   if(k==="avg")return `<div class="av"><strong>${pct(r.avg)}</strong><div class="rail"><i style="width:${r.avg}%;--ink:${color(r.name)}"></i></div></div>`;
   if(k==="rank")return r.rank||"—";
   if(k==="name"){
-    const venue=venueLabel(r.name);
+    const verified=sources[r.name]?.verified
+      ? ` · <span class="positive" data-tip="${t("Routing decisions reproduced by LLMRouterBench","LLMRouterBench 已复现逐题路由决策")}">${icon("check",13)} ${t("Verified","已核验")}</span>` : "";
+    const venue=venueLabel(r.name)+verified;
     return `<button class="entity" data-act="details" data-key="${r.name}">${mark(r.name)}<span class="entity-text"><b>${r.name}${r.peak?`<sup data-tip="${t("Peak score on the test set (Figure 3)","图 3 标注的测试集峰值成绩")}">†</sup>`:""}</b>${venue?`<em class="venue-sub ${sources[r.name]?.award?"award":""}">${venue}</em>`:""}</span>${r.config?`<small>${r.config}</small>`:""}</button>`;
   }
   if(k==="profile")return `<div class="profile" style="--ink:${color(r.name)}">${r.scores.map((v,i)=>`<span style="--h:${v??0}%" data-tip="${tr().datasets[i]} · ${pct(v)}" class="${v==null?'missing':''}"></span>`).join("")}</div>`;
   if(k==="total")return usd(r.total);
+  if(k==="paretoDist" && r[k]==null && sources[r.name]?.verified){
+    const hint=t("The full configuration sweep needed for comparison is unavailable.","缺少与论文基线统一计算所需的完整配置。");
+    return `<span class="muted" data-tip="${hint}" aria-label="${hint}">—</span>`;
+  }
   if(r[k]==null)return '<span class="muted">—</span>';
   if(k==="gapO")return r.gapO.toFixed(1)+"%";
-  if(k==="paretoDist")return r.paretoDist.toFixed(3);
+  if(k==="paretoDist")return "≈"+r.paretoDist.toFixed(3);
   return `<span class="${r[k]==null?"muted":r[k]>=0?"positive":"negative"}">${signed(r[k])}</span>`;
 }
 function referenceStrip(items){
@@ -3875,10 +4003,10 @@ function guideDialog(track){
 </script>
   <script>
 
-// Chart points use Tables 14–15. Displayed figures are separate data fields.
+// Compare the published configurations with independently verified submissions.
 function explorer() {
   $("explore").innerHTML=`<div class="sh"><div><h2>${t("Accuracy vs. cost","准确率与费用")}</h2>
-  <p>${t("Explore the published configurations and see which ones fit your inference budget.","查看论文列出的配置，按照推理预算筛选可行方案。")}</p></div>
+  <p>${t("Compare router configurations within your inference budget.","按推理预算比较不同路由配置。")}</p></div>
   <label class="ref-toggle"><input type="checkbox" id="showReferences" aria-controls="plot" autocomplete="off" ${state.showReferences?"checked":""}>${groupLabel("references")}</label></div>
   <div class="chart-area"><div class="chart-left">
     <div class="legend"><span><i style="--ink:#929fb7"></i>${t("Base models","单模型")}</span>${Object.keys(tr().metrics).map(name=>`<span><i style="--ink:${color(name)}"></i>${name}</span>`).join("")}
@@ -3954,26 +4082,39 @@ function modal(title,html,wide=false) {
 function details(name,index){
   const options=parts(name);
   const r=index!=null?rows()[index]:options.slice().sort((a,b)=>b.avg-a.avg||a.total-b.total)[0];
-  const metrics=data.cost.metrics[name];
+  const metrics=data.cost.metrics[name], src=sources[name];
   let extra="";
   if(state.cost && options.length>1){
+    const labels=o=>o.config+" · "+pct(o.avg)+" · "+usd(o.total);
+    let hint;
+    if(src?.verified){
+      const peak=options.slice().sort((a,b)=>b.avg-a.avg||a.total-b.total)[0];
+      const saver=options.filter(o=>o.avg>=bestSingle().avg).sort((a,b)=>a.total-b.total)[0];
+      hint=t("Peak accuracy","最高准确率")+" · "+labels(peak);
+      if(saver)hint+="<br>"+t("Maximum savings","最大节省")+" · "+labels(saver);
+    }else if(name==="Avengers-Pro"){
+      hint=t("α controls the performance weight. The appendix lists 21 configurations. Figure 6 reports savings from the full sweep.","α 为性能权重。附表列出 21 个配置，图 6 的节省比例基于完整扫描。");
+    }else{
+      hint=t("CF prioritizes cost, BL balances both objectives and PF prioritizes performance.","CF 优先考虑成本，BL 平衡成本与性能，PF 优先考虑性能。");
+    }
     extra=`<label class="choose">${t("Configuration","实验配置")}<select id="config">${options.map(o=>`<option value="${rows().indexOf(o)}" ${o===r?'selected':''}>${o.config} · ${pct(o.avg)} · ${usd(o.total)}</option>`).join("")}</select>${icon('down')}</label>
-      <p class="small muted">${name==="Avengers-Pro"?t("α controls the performance weight. The appendix lists 21 configurations. Figure 6 reports savings from the full sweep.","α 为性能权重。附表列出 21 个配置，图 6 的节省比例基于完整扫描。"):t("CF prioritizes cost, BL balances both objectives and PF prioritizes performance.","CF 优先考虑成本，BL 平衡成本与性能，PF 优先考虑性能。")}</p>`;
+      <p class="small muted">${hint}</p>`;
   }
   const fact=(label,val)=>`<div><span>${label}</span><strong>${val}</strong></div>`;
-  const venue=venueLabel(name), src=sources[name];
+  const venue=venueLabel(name);
   modal(`<span class="details-name">${mark(name)}${name}</span>`,`
-    ${venue?`<div class="venue-line"><span class="venue ${src.award?"award":""}">${venue}</span>${src.title?`<span>${src.title}</span>`:""}</div>`:""}
-    ${references(name,true)}
+    ${src?.verified?`<div class="venue-line"><span class="positive">${icon("check",16)} ${t("Verified","已核验")}</span><span>${venue} · ${src.version} · ${src.encoder}</span></div>`
+      :venue?`<div class="venue-line"><span class="venue ${src.award?"award":""}">${venue}</span>${src.title?`<span>${src.title}</span>`:""}</div>`:""}
+    ${resultLinks(name,true)}
     ${extra}
     <div class="facts">${fact("AvgAcc",pct(r.avg))}${state.cost?fact(t("Total cost","总成本"),usd(r.total)):r.gainR!=null?fact('Gain@R',signed(r.gainR))+fact('Gain@B',signed(r.gainB))+fact('Gap@O',r.gapO.toFixed(1)+"%"):""}</div>
-    ${state.cost&&metrics?`<p class="small muted">${t("Across all configurations","跨全部配置的论文指标")} · PerfGain ${signed(metrics.perfGain)} · CostSave ${signed(metrics.costSave)} · ParetoDist ${metrics.paretoDist.toFixed(3)}</p>`:""}
+    ${state.cost&&metrics?`<p class="small muted">${t("Across all configurations","全部配置的汇总指标")} · PerfGain ${signed(metrics.perfGain)} · CostSave ${signed(metrics.costSave)}${metrics.paretoDist==null?"":" · ParetoDist ≈"+metrics.paretoDist.toFixed(3)}</p>`:""}
     ${name==="OpenRouter"?`<p class="small muted">${t("OpenRouter uses an external model pool.","OpenRouter 使用独立模型池。")}</p>`:""}
     ${r.peak?`<p class="small muted">${t("Figure 3 marks this as the peak score on the test set.","图 3 将其标注为测试集上的峰值成绩。")}</p>`:""}
     <div class="subtable"><table><thead><tr><th>${t("Dataset","数据集")}</th><th>${t("Score","得分")}</th>${state.cost?`<th>${t("Cost","费用")}</th>`:""}</tr></thead>
     <tbody>${tr().datasets.map((d,i)=>`<tr><td>${d}</td><td><div class="av"><span>${pct(r.scores[i])}</span><div class="rail"><i style="--ink:${color(name)};width:${r.scores[i]||0}%"></i></div></div></td>${state.cost?`<td>${usd(r.costs[i])}</td>`:""}</tr>`).join("")}</tbody></table></div>
     ${r.scores.includes(null)?`<p class="small muted">${t("A dash indicates missing data for τ²-Bench.","横线表示缺少 τ²-Bench 成绩。")}</p>`:""}
-    <div class="actions">${link(paper(state.cost?20:19),t("Source tables","原始表格"),"paper","bordered")}</div>`);
+    <div class="actions">${src?.release?link(src.release,t("Results and code","结果与代码"),"download","bordered"):link(paper(state.cost?20:19),t("Source tables","原始表格"),"paper","bordered")}</div>`);
   if(index!=null && $("config"))$("config").focus({preventScroll:true});
 }
 
@@ -3997,7 +4138,7 @@ function metricRows(){
     gapO:["Gap@O",false,`${meanD} ${mParen("(")}1 − ${mFrac(mAcc("a"),mAcc("O"))}${mParen(")")}`,t("Relative gap to Oracle","与 Oracle 的相对差距")],
     perfGain:["PerfGain",true,`${mFrac(`AvgAcc(${thetaStar})`,`AvgAcc(${B})`)} − 1`,t("Best accuracy gain over Best Single","相对 Best Single 的最大准确率提升")],
     costSave:["CostSave",true,`1 − ${mFrac(`Cost(${thetaDagger})`,`Cost(${B})`)}`,t("Largest saving at Best Single’s accuracy; — if never reached","达到 Best Single 准确率时最多省多少；“—”表示未达到")],
-    paretoDist:["ParetoDist",false,`${mFrac("1","|Θ|")}${mSum("θ","Θ")} min<sub>${mVar("ỹ")}<sup>∗</sup>∈${mVar("P")}</sub> ‖θ̃ − ${mVar("ỹ")}<sup>∗</sup>‖<sub>1</sub>`,t("Mean normalized distance to the Pareto frontier","到帕累托前沿的平均归一化距离")],
+    paretoDist:["ParetoDist",false,`${mFrac("1","|Θ|")}${mSum("θ","Θ")} min<sub>${mVar("ỹ")}<sup>∗</sup>∈${mVar("P")}</sub> ‖θ̃ − ${mVar("ỹ")}<sup>∗</sup>‖<sub>1</sub>`,t("Estimated from Figure 7 and verified submissions","根据论文图 7 和已核验投稿估算")],
   };
   return columns().filter(k=>rows[k]).map(k=>rows[k]);
 }
@@ -4025,18 +4166,19 @@ function exportView(){
 function saveFile(kind){
   const results=viewRows().map(rep=>({
     method:rep.name, group:rep.group, rank:rep.rank,
+    source:sources[rep.name]?.release||data.paper,
     metrics:state.cost?data.cost.metrics[rep.name]||null:rep.gainR==null?null:{gainR:rep.gainR,gainB:rep.gainB,gapO:rep.gapO,peak:rep.peak},
     configurations:parts(rep.name),
   }));
-  const raw={source:data.paper, track:state.cost?"cost":"performance",group:state.group,seeds:data.seeds,datasets:tr().datasets,results};
+  const raw={source:data.paper,...(state.cost&&state.group==="routers"?{paretoDistSource:"Estimated from Figure 7 and verified submissions using the shared, min-max normalized frontier"}:{}), track:state.cost?"cost":"performance",group:state.group,seeds:data.seeds,datasets:tr().datasets,results};
   let str;
   if(kind==="json")str=JSON.stringify(raw,null,2);
   else{
-    const cols=state.cost?["Config","Cost_USD","Method_PerfGain","Method_CostSave","Method_ParetoDist"]:["Gain@R","Gain@B","Gap@O","Test_peak"];
+    const cols=state.cost?["Config","Cost_USD","Method_PerfGain","Method_CostSave","Estimated_ParetoDist"]:["Gain@R","Gain@B","Gap@O","Test_peak"];
     const cells=[["Name","Group","Rank","AvgAcc",...cols,...tr().datasets,...(state.cost?tr().datasets.map(d=>d+"_USD"):[]),"Source"]];
     for(const row of results)for(const r of row.configurations){
       const m=row.metrics||{};
-      cells.push([row.method,row.group,row.rank,r.avg,...(state.cost?[r.config,r.total,m.perfGain,m.costSave,m.paretoDist]:[r.gainR,r.gainB,r.gapO,r.peak]),...r.scores,...r.costs||[],raw.source]);
+      cells.push([row.method,row.group,row.rank,r.avg,...(state.cost?[r.config,r.total,m.perfGain,m.costSave,m.paretoDist]:[r.gainR,r.gainB,r.gapO,r.peak]),...r.scores,...r.costs||[],row.source]);
     }
     str="\ufeff"+cells.map(line=>line.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(",")).join("\r\n");
   }
