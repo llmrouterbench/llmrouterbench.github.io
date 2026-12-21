@@ -3265,7 +3265,7 @@ function banner() {
 function citeSection(){
   return `<div class="wrap cite-wrap">
     <div class="project-leader">
-      <span>${t("Project Leader","项目负责人")}</span>
+      <span>${t("Project Lead","项目负责人")}</span>
       <a href="https://shuyuehu.github.io/" target="_blank" rel="noopener noreferrer" aria-label="${t("Shuyue Hu’s homepage","Shuyue Hu 的个人主页")}">Shuyue Hu ${icon("external",16)}</a>
     </div>
     <h2>${t("Citation","引用")}</h2>
@@ -3843,9 +3843,7 @@ function metric(r,k){
   if(k==="avg")return `<div class="av"><strong>${pct(r.avg)}</strong><div class="rail"><i style="width:${r.avg}%;--ink:${color(r.name)}"></i></div></div>`;
   if(k==="rank")return r.rank||"—";
   if(k==="name"){
-    const verified=sources[r.name]?.verified
-      ? ` · <span class="positive" data-tip="${t("Routing decisions reproduced by LLMRouterBench","LLMRouterBench 已复现逐题路由决策")}">${icon("check",13)} ${t("Verified","已核验")}</span>` : "";
-    const venue=venueLabel(r.name)+verified;
+    const venue=venueLabel(r.name);
     return `<button class="entity" data-act="details" data-key="${r.name}">${mark(r.name)}<span class="entity-text"><b>${r.name}${r.peak?`<sup data-tip="${t("Peak score on the test set (Figure 3)","图 3 标注的测试集峰值成绩")}">†</sup>`:""}</b>${venue?`<em class="venue-sub ${sources[r.name]?.award?"award":""}">${venue}</em>`:""}</span>${r.config?`<small>${r.config}</small>`:""}</button>`;
   }
   if(k==="profile")return `<div class="profile" style="--ink:${color(r.name)}">${r.scores.map((v,i)=>`<span style="--h:${v??0}%" data-tip="${tr().datasets[i]} · ${pct(v)}" class="${v==null?'missing':''}"></span>`).join("")}</div>`;
@@ -4159,7 +4157,7 @@ function details(name,index){
   const fact=(label,val)=>`<div><span>${label}</span><strong>${val}</strong></div>`;
   const venue=venueLabel(name);
   modal(`<span class="details-name">${mark(name)}${name}</span>`,`
-    ${src?.verified?`<div class="venue-line"><span class="positive">${icon("check",16)} ${t("Verified","已核验")}</span><span>${venue} · ${src.version} · ${src.encoder}</span></div>`
+    ${src?.verified?`<div class="venue-line"><span>${venue} · ${src.version} · ${src.encoder}</span></div>`
       :venue?`<div class="venue-line"><span class="venue ${src.award?"award":""}">${venue}</span>${src.title?`<span>${src.title}</span>`:""}</div>`:""}
     ${resultLinks(name,true)}
     ${extra}
