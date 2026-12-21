@@ -20,9 +20,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.w
 button:disabled{opacity:.5;cursor:default}
 svg{vertical-align:middle;flex:none}
 .wrap{width:min(90%,1280px);margin-inline:auto}
-header{position:relative;z-index:2;border-bottom:1px solid var(--line);background:white}
+:root{--nav-height:70px;scroll-padding-top:calc(var(--nav-height) + 1px)}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:white}
 .top,.top-actions,nav,.intro-title,.resources,.metadata,.tracks,#tracks,#toolbar,.tools,.switch,.sh,footer .wrap,footer .wrap>div,.heading,.actions,.details-name,.legend,.legend>span,.range,.flex-line{display:flex;align-items:center}
-.top{height:70px;gap:clamp(38px,5vw,88px);font-size:.91rem;font-weight:500}
+.top{height:var(--nav-height);gap:clamp(38px,5vw,88px);font-size:.91rem;font-weight:500}
 .brand{font-weight:710;letter-spacing:-.8px;font-size:1.23rem;color:#102337;gap:10px}
 .lr{display:flex;width:46px;height:46px;flex:none}
 .lr img{width:100%;height:100%;object-fit:contain}
@@ -215,7 +216,8 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
   .m-avg{width:auto}
 }
 @media(max-width:960px){
-  .top{gap:23px;height:64px}
+  :root{--nav-height:64px}
+  .top{gap:23px}
   .top-actions{gap:15px}
   .git span{display:none}
   nav{gap:18px}
@@ -250,7 +252,7 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
 @media(max-width:710px){
   .top-actions .git,.top-actions .primary{display:none}
   .brand{font-size:1.07rem}
-  .top{height:59px}
+  :root{--nav-height:59px}
   h1{font-size:clamp(1.7rem,6.9vw,2.2rem)}
   .intro-title{flex-direction:column-reverse;align-items:start;gap:10px}
   .intro{padding-block:22px}
@@ -561,8 +563,12 @@ nav .on:after{display:none}
 @media(max-width:710px){.bar-card{padding:14px 12px 4px}.bar-plot{--plot:220px;padding-left:44px}.bar-axis{left:44px}.chips button{padding:5px 10px;font-size:.82rem}}
 
 /* ---------- Citation ---------- */
-#citation{margin-top:72px;border-top:1px solid var(--line);background:#fafbfd;padding:44px 0 48px}
+#citation{margin-top:72px;border-top:1px solid var(--line);background:#fafbfd;padding:30px 0 48px}
 #citation:empty{display:none}
+.project-leader{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line);font-size:.97rem}
+.project-leader span{font-weight:550;color:#394961}
+.project-leader a{gap:2px;color:var(--blue);font-weight:620}
+.project-leader a:hover{text-decoration:underline;text-underline-offset:3px}
 .cite-wrap h2{font-size:1.6rem}
 .cite-wrap>p{margin-top:8px;color:var(--mid);font-size:.94rem}
 .bib{position:relative;margin-top:14px;background:#f3f5f9;border:1px solid #e1e6ee;border-radius:10px}
@@ -588,7 +594,8 @@ footer{margin-top:0}
 .foot-brand{display:inline-flex;align-items:center;gap:10px;font-weight:650;color:#26354f}
 .foot-brand img{height:24px;width:auto}
 .foot-brand .foot-lab{height:32px}
-@media(max-width:710px){#citation{margin-top:52px;padding:34px 0 38px}.series li{grid-template-columns:minmax(0,1fr) auto}.series .venue{grid-column:1/-1;justify-self:start}.series details{grid-column:2}}
+@media(max-width:710px){#citation{margin-top:52px;padding:22px 0 38px}.series li{grid-template-columns:minmax(0,1fr) auto}.series .venue{grid-column:1/-1;justify-self:start}.series details{grid-column:2}}
+@media(max-width:520px){.bib pre,.bib.small pre{padding:44px 13px 14px}.project-leader{gap:10px;margin-bottom:20px;padding-bottom:16px}}
 
 /* ---------- Awesome LLM Router page ---------- */
 .awesome-head .intro{padding-block:44px 34px}
@@ -601,7 +608,8 @@ footer{margin-top:0}
 .cat-cards b{font-size:1.35rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
 .cat-cards span{font-size:.8rem;color:#44536b;font-weight:550}
 .awesome-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
-.toc{position:sticky;top:20px;display:grid;gap:2px;border-left:1px solid var(--line)}
+#toc{position:sticky;top:calc(var(--nav-height) + 21px);max-height:calc(100dvh - var(--nav-height) - 40px);overflow:auto}
+.toc{display:grid;gap:2px;border-left:1px solid var(--line)}
 .toc button{justify-content:flex-start;gap:9px;padding:8px 12px;margin-left:-1px;border-left:2px solid transparent;font-size:.88rem;color:#4e5b70;text-align:left}
 .toc button i{width:8px;height:8px;border-radius:2px;background:var(--ink);flex:none}
 .toc button span{margin-left:auto;font-size:.78rem;color:#8a95a8;font-variant-numeric:tabular-nums}
@@ -629,7 +637,7 @@ footer{margin-top:0}
 .paper details p{margin-top:6px;font-size:.87rem;color:#4b5970;line-height:1.6;max-width:880px}
 .paper.ours .paper-title a{color:#0f2a6b}
 .awesome-source{margin-top:28px;font-size:.82rem;color:#7a879b;line-height:1.6}
-@media(max-width:900px){.awesome-layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+@media(max-width:900px){.awesome-layout{grid-template-columns:1fr;gap:0}#toc{display:none}}
 @media(max-width:710px){.cat-cards button{min-width:calc(50% - 5px);flex:1}.paper{grid-template-columns:40px minmax(0,1fr);gap:8px}.group-head h2{font-size:1.35rem}}
 
 .rank th.m-rank,.rank td.m-rank{padding-left:18px}
@@ -668,6 +676,32 @@ footer{margin-top:0}
 .guide-beta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.84rem;color:#5b687d;line-height:1.55}
 .guide-beta a{display:inline;color:var(--blue)}
 .guide-beta a:hover{text-decoration:underline}
+
+.board-news{width:100%;display:flex;align-items:center;gap:22px;margin-top:8px;padding:15px 21px;border-radius:10px;background:#f5f8fe}
+.board-news h2{display:flex;align-items:center;gap:9px;font:650 1rem/1.35 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;color:var(--blue);letter-spacing:-.01em;white-space:nowrap}
+.board-news ol{list-style:none;display:grid;gap:7px;padding:0 0 0 22px;margin:0;border-left:1px solid #d4def1;color:#34455f;font-size:.925rem;line-height:1.5}
+.board-news li{display:grid;align-items:baseline;grid-template-columns:max-content minmax(0,1fr);gap:24px}
+.board-news time{font-weight:500;font-size:.84rem;color:#5b6a84;font-variant-numeric:tabular-nums;white-space:nowrap}
+.board-news b{font-weight:610;color:var(--dark)}
+.board-news a,.board-news button{display:inline;color:var(--blue);font-weight:570;text-align:inherit}
+.board-news a:hover,.board-news button:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){
+ .board-news{flex-direction:column;align-items:stretch;gap:9px;padding:14px 16px;margin-top:4px}
+ .board-news ol{padding:0;border:0;font-size:.88rem;gap:10px}
+ .board-news h2{font-size:.94rem}
+ .board-news li{column-gap:16px}
+ .board-news time{font-size:.79rem}
+}
+@media(max-width:575px){
+ .board-news li{grid-template-columns:1fr;gap:1px}
+ .board-news ol{gap:10px}
+ .board-news h2{gap:7px}
+ .board-news time{font-size:.76rem}
+}
+@media(max-width:360px){
+ .board-intro .join{max-width:100%;font-size:.8rem;gap:5px;padding-inline:8px}
+ .board-intro h1{font-size:clamp(1.35rem,7.2vw,1.6rem)}
+}
 </style>
 </head>
 <body data-page="awesome">
@@ -2899,6 +2933,7 @@ const glyphs = {
   cost:'<path d="M3 3v18h18M6 15l5-7 4 4 6-8"/><circle cx="6" cy="15" r="1"/><circle cx="11" cy="8" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="21" cy="4" r="1"/>',
   copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
   globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/>',
+  external:'<path d="M6 18 18 6M6 6h12v12"/>',
   code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
   github:'<path fill="currentColor" stroke="none" d="M12 .9a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.11c-3.12.68-3.77-1.33-3.77-1.33-.51-1.29-1.24-1.64-1.24-1.64-1.02-.69.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.1-1.24-5.1-5.53 0-1.22.43-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.84 10.84 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/>',
@@ -2983,6 +3018,23 @@ function banner() {
     $("masthead").innerHTML=`<div class="wrap intro board-intro">
       <h1>${t("LLM Routing Leaderboard","大语言模型路由排行榜")}</h1>
       <button class="bordered join" data-act="guide">${icon("book",16)}${t("How to join the leaderboard","如何加入排行榜")}<span class="beta">Beta</span>${icon("next",14)}</button>
+      <section class="board-news" aria-labelledby="news-title">
+        <h2 id="news-title">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 8c4 0 7-1.9 10-4v15c-3-2.1-6-4-10-4H5a3.5 3.5 0 0 1 0-7h3ZM8 8v7m-3 0 1.5 6h3L8 15m13-5.8a3.4 3.4 0 0 1 0 4.6"/>
+          </svg>${t("News","最新动态")}
+        </h2>
+        <ol>
+          <li>
+            <time datetime="2026-12-21">${t("Dec 21, 2026","2026 年 12 月 21 日")}</time>
+            <p>${t('Thanks to the <b>Huawei</b> team for submitting','感谢<b>华为团队</b>投稿！')} ${link(sources.JiuwenRouter.issue,"JiuwenRouter")}${t(" to the Performance–Cost track."," 已在性能与成本赛道上榜。")}</p>
+          </li>
+          <li>
+            <time datetime="2026-12-19">${t("Dec 19, 2026","2026 年 12 月 19 日")}</time>
+            <p>${t("The LLMRouterBench leaderboard is live! We welcome ","LLMRouterBench 排行榜正式上线，欢迎")}<button data-act="guide">${t("router submissions","提交你的路由方法")}</button>${t(".","！")}</p>
+          </li>
+        </ol>
+      </section>
     </div>`;
   }
   $("citation").innerHTML=citeSection();
@@ -2997,8 +3049,12 @@ function banner() {
 // The citation is always shown in full at the bottom of the page; related work stays compact.
 function citeSection(){
   return `<div class="wrap cite-wrap">
+    <div class="project-leader">
+      <span>${t("Project Leader","项目负责人")}</span>
+      <a href="https://shuyuehu.github.io/" target="_blank" rel="noopener noreferrer" aria-label="${t("Shuyue Hu’s homepage","Shuyue Hu 的个人主页")}">Shuyue Hu ${icon("external",16)}</a>
+    </div>
     <h2>${t("Citation","引用")}</h2>
-    <p>${t("If you find LLMRouterBench useful, please cite our paper:","如果 LLMRouterBench 对你的研究有帮助，请引用我们的论文：")}</p>
+    <p>${t("If you use LLMRouterBench in your research, please cite our paper.","如果你的研究使用了 LLMRouterBench，请引用我们的论文。")}</p>
     <div class="bib"><button class="bib-copy" data-act="copyBib" data-key="bib-main" aria-label="${t("Copy BibTeX","复制 BibTeX")}">${icon("copy",14)}<span>${t("Copy","复制")}</span></button><pre id="bib-main"><code>${esc(citation)}</code></pre></div>
     <h3 class="series-title">${t("Related work from our group","我们的相关工作")}</h3>
     <ul class="series">${seriesCitations.map((s,i)=>`<li>
@@ -3025,37 +3081,37 @@ async function copyBib(id){
 </script>
   <script>
 "use strict";
-const citation="@inproceedings{li2026llmrouterbench,\n  title={LLMRouterBench: A massive benchmark and unified framework for LLM routing},\n  author={Li, Hao and Zhang, Yiqun and Guo, Zhaoyan and Wang, Chenxu and Tang, Shengji and Zhang, Qiaosheng and Chen, Yang and Qi, Biqing and Ye, Peng and Bai, Lei and others},\n  booktitle={Findings of the Association for Computational Linguistics: ACL 2026},\n  pages={37733--37754},\n  year={2026}\n}";
+const citation="@article{li2026llmrouterbench,\n  title   = {LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing},\n  author  = {Li, Hao and Zhang, Yiqun and Guo, Zhaoyan and Wang, Chenxu and Tang, Shengji and Zhang, Qiaosheng and Chen, Yang and Qi, Biqing and Ye, Peng and Bai, Lei and Wang, Zhen and Hu, Shuyue},\n  journal = {arXiv preprint arXiv:2601.07206},\n  year    = {2026}\n}";
 const seriesCitations=[
  {
   "venue": "AAAI 2026",
   "title": "The Avengers: A Simple Recipe for Uniting Smaller Language Models to Challenge Proprietary Giants",
   "url": "https://arxiv.org/abs/2505.19797",
-  "bib": "@inproceedings{zhang2025avengers,\n  title     = {The Avengers: A Simple Recipe for Uniting Smaller Language Models to Challenge Proprietary Giants},\n  author    = {Zhang, Yiqun and Li, Hao and Wang, Chenxu and Chen, Linyao and Zhang, Qiaosheng and Ye, Peng and Feng, Shi and Wang, Daling and Wang, Zhen and Wang, Xinrun and others},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},\n  year      = {2026},\n  note      = {Oral presentation},\n  url       = {https://arxiv.org/abs/2505.19797}\n}"
+  "bib": "@inproceedings{zhang2025avengers,\n  title        = {The Avengers: A Simple Recipe for Uniting Smaller Language Models to Challenge Proprietary Giants},\n  author       = {Zhang, Yiqun and Li, Hao and Wang, Chenxu and Chen, Linyao and Zhang, Qiaosheng and Ye, Peng and Feng, Shi and Wang, Daling and Wang, Zhen and Wang, Xinrun and Xu, Jia and Bai, Lei and Ouyang, Wanli and Hu, Shuyue},\n  booktitle    = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},\n  year         = {2025},\n  note         = {Oral presentation},\n  url          = {https://arxiv.org/abs/2505.19797}\n}"
  },
  {
   "venue": "DAI 2025 · Best Paper",
   "title": "Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing",
   "url": "https://arxiv.org/abs/2508.12631",
-  "bib": "@inproceedings{zhang2025beyond,\n  title     = {Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing},\n  author    = {Zhang, Yiqun and Li, Hao and Chen, Jianhao and Zhang, Hangfan and Ye, Peng and Bai, Lei and Hu, Shuyue},\n  booktitle = {Distributed AI (DAI) Conference},\n  year      = {2025},\n  note      = {Best Paper Award},\n  url       = {https://arxiv.org/abs/2508.12631}\n}"
+  "bib": "@inproceedings{zhang2025beyond,\n  title        = {Beyond gpt-5: Making llms cheaper and better via performance-efficiency optimized routing},\n  author       = {Zhang, Yiqun and Li, Hao and Chen, Jianhao and Zhang, Hangfan and Ye, Peng and Bai, Lei and Hu, Shuyue},\n  booktitle    = {Distributed AI (DAI) conference},\n  year         = {2025},\n  note         = {Best Paper Award},\n  url          = {https://arxiv.org/abs/2508.12631}\n}"
  },
  {
   "venue": "AAAI 2026",
   "title": "ICL-Router: In-Context Learned Model Representations for LLM Routing",
   "url": "https://arxiv.org/abs/2510.09719",
-  "bib": "@inproceedings{wang2025icl,\n  title     = {ICL-Router: In-Context Learned Model Representations for LLM Routing},\n  author    = {Wang, Chenxu and Li, Hao and Zhang, Yiqun and Chen, Linyao and Chen, Jianhao and Jian, Ping and Ye, Peng and Zhang, Qiaosheng and Hu, Shuyue},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},\n  year      = {2026},\n  url       = {https://arxiv.org/abs/2510.09719}\n}"
+  "bib": "@inproceedings{wang2025icl,\n  title        = {ICL-Router: In-Context Learned Model Representations for LLM Routing},\n  author       = {Wang, Chenxu and Li, Hao and Zhang, Yiqun and Chen, Linyao and Chen, Jianhao and Jian, Ping and Ye, Peng and Zhang, Qiaosheng and Hu, Shuyue},\n  booktitle    = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},\n  year         = {2025},\n  note         = {Poster},\n  url          = {https://arxiv.org/abs/2510.09719}\n}"
  },
  {
   "venue": "arXiv 2025",
   "title": "Learning Compact Representations of LLM Abilities via Item Response Theory",
-  "url": "https://arxiv.org/abs/2510.00844",
-  "bib": "@article{chen2025learning,\n  title   = {Learning Compact Representations of LLM Abilities via Item Response Theory},\n  author  = {Chen, Jianhao and Wang, Chenxu and Zhang, Gengrui and Ye, Peng and Bai, Lei and Hu, Wei and Qu, Yuzhong and Hu, Shuyue},\n  journal = {arXiv preprint arXiv:2510.00844},\n  year    = {2025},\n  url     = {https://arxiv.org/abs/2510.00844}\n}"
+  "url": "https://arxiv.org/abs/2510.00844v1",
+  "bib": "@article{chen2025learning,\n  title        = {Learning Compact Representations of LLM Abilities via Item Response Theory},\n  author       = {Chen, Jianhao and Wang, Chenxu and Zhang, Gengrui and Ye, Peng and Bai, Lei and Hu, Wei and Qu, Yuzhong and Hu, Shuyue},\n  journal      = {arXiv preprint arXiv:2510.00844},\n  year         = {2025},\n  url          = {https://arxiv.org/abs/2510.00844v1}\n}"
  },
  {
   "venue": "arXiv 2026",
   "title": "RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents",
   "url": "https://arxiv.org/abs/2609.34712",
-  "bib": "@article{li2026rsi,\n  title   = {RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents},\n  author  = {Li, Hao and Zhang, Hangfan and Cui, Zhiyao and Mu, Chunjiang and Zhang, Yiqun and Zhang, Bo and Jia, Danyang and Hu, Shuyue},\n  journal = {arXiv preprint arXiv:2609.34712},\n  year    = {2026}\n}"
+  "bib": "@article{li2026rsi,\n  title        = {RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents},\n  author       = {Li, Hao and Zhang, Hangfan and Cui, Zhiyao and Mu, Chunjiang and Zhang, Yiqun and Zhang, Bo and Jia, Danyang and Hu, Shuyue},\n  journal      = {arXiv preprint arXiv:2609.34712},\n  year         = {2026}\n}"
  }
 ];
 const sources={
