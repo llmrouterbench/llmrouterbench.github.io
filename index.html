@@ -668,6 +668,32 @@ footer{margin-top:0}
 .guide-beta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.84rem;color:#5b687d;line-height:1.55}
 .guide-beta a{display:inline;color:var(--blue)}
 .guide-beta a:hover{text-decoration:underline}
+
+.board-news{width:100%;display:flex;align-items:center;gap:22px;margin-top:8px;padding:15px 21px;border-radius:10px;background:#f5f8fe}
+.board-news h2{display:flex;align-items:center;gap:9px;font:650 1rem/1.35 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;color:var(--blue);letter-spacing:-.01em;white-space:nowrap}
+.board-news ol{list-style:none;display:grid;gap:7px;padding:0 0 0 22px;margin:0;border-left:1px solid #d4def1;color:#34455f;font-size:.925rem;line-height:1.5}
+.board-news li{display:grid;align-items:baseline;grid-template-columns:max-content minmax(0,1fr);gap:24px}
+.board-news time{font-weight:500;font-size:.84rem;color:#5b6a84;font-variant-numeric:tabular-nums;white-space:nowrap}
+.board-news b{font-weight:610;color:var(--dark)}
+.board-news a,.board-news button{display:inline;color:var(--blue);font-weight:570;text-align:inherit}
+.board-news a:hover,.board-news button:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){
+ .board-news{flex-direction:column;align-items:stretch;gap:9px;padding:14px 16px;margin-top:4px}
+ .board-news ol{padding:0;border:0;font-size:.88rem;gap:10px}
+ .board-news h2{font-size:.94rem}
+ .board-news li{column-gap:16px}
+ .board-news time{font-size:.79rem}
+}
+@media(max-width:575px){
+ .board-news li{grid-template-columns:1fr;gap:1px}
+ .board-news ol{gap:10px}
+ .board-news h2{gap:7px}
+ .board-news time{font-size:.76rem}
+}
+@media(max-width:360px){
+ .board-intro .join{max-width:100%;font-size:.8rem;gap:5px;padding-inline:8px}
+ .board-intro h1{font-size:clamp(1.35rem,7.2vw,1.6rem)}
+}
 </style>
 </head>
 <body data-page="board">
@@ -3198,6 +3224,23 @@ function banner() {
     $("masthead").innerHTML=`<div class="wrap intro board-intro">
       <h1>${t("LLM Routing Leaderboard","大语言模型路由排行榜")}</h1>
       <button class="bordered join" data-act="guide">${icon("book",16)}${t("How to join the leaderboard","如何加入排行榜")}<span class="beta">Beta</span>${icon("next",14)}</button>
+      <section class="board-news" aria-labelledby="news-title">
+        <h2 id="news-title">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 8c4 0 7-1.9 10-4v15c-3-2.1-6-4-10-4H5a3.5 3.5 0 0 1 0-7h3ZM8 8v7m-3 0 1.5 6h3L8 15m13-5.8a3.4 3.4 0 0 1 0 4.6"/>
+          </svg>${t("News","最新动态")}
+        </h2>
+        <ol>
+          <li>
+            <time datetime="2026-12-21">${t("Dec 21, 2026","2026 年 12 月 21 日")}</time>
+            <p>${t('Thanks to the <b>Huawei</b> team for submitting','感谢<b>华为团队</b>投稿！')} ${link(sources.JiuwenRouter.issue,"JiuwenRouter")}${t(" to the Performance–Cost track."," 已在性能与成本赛道上榜。")}</p>
+          </li>
+          <li>
+            <time datetime="2026-12-19">${t("Dec 19, 2026","2026 年 12 月 19 日")}</time>
+            <p>${t("The LLMRouterBench leaderboard is live! We welcome ","LLMRouterBench 排行榜正式上线，欢迎")}<button data-act="guide">${t("router submissions","提交你的路由方法")}</button>${t(".","！")}</p>
+          </li>
+        </ol>
+      </section>
     </div>`;
   }
   $("citation").innerHTML=citeSection();
