@@ -687,6 +687,7 @@ footer{margin-top:0}
 .board-news li{display:grid;align-items:baseline;grid-template-columns:max-content minmax(0,1fr);gap:24px}
 .board-news time{font-weight:500;font-size:.84rem;color:#5b6a84;font-variant-numeric:tabular-nums;white-space:nowrap}
 .board-news b{font-weight:610;color:var(--dark)}
+.board-news p :is(a,span){white-space:nowrap}
 .board-news a,.board-news button{display:inline;color:var(--blue);font-weight:570;text-align:inherit}
 .board-news a:hover,.board-news button:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px){
@@ -3244,10 +3245,7 @@ function banner() {
           </svg>${t("News","最新动态")}
         </h2>
         <ol>
-          <li>
-            <time datetime="2026-12-21">${t("Dec 21, 2026","2026 年 12 月 21 日")}</time>
-            <p>${t('Thanks to the <b>Huawei</b> team for submitting','感谢<b>华为团队</b>投稿！')} ${link(sources.JiuwenRouter.issue,"JiuwenRouter")}${t(" to the Performance–Cost track."," 已在性能与成本赛道上榜。")}</p>
-          </li>
+          ${submissionNews()}
           <li>
             <time datetime="2026-12-19">${t("Dec 19, 2026","2026 年 12 月 19 日")}</time>
             <p>${t("The LLMRouterBench leaderboard is live! We welcome ","LLMRouterBench 排行榜正式上线，欢迎")}<button data-act="guide">${t("router submissions","提交你的路由方法")}</button>${t(".","！")}</p>
@@ -3424,6 +3422,7 @@ function venueLabel(name){
   const code = "https://github.com/YiZhengBJ/JiuwenRouter-LLMRouterBench";
   sources[name] = {
     venue: "Huawei", version: "v1.0.1", code, issue: github + "/issues/8",
+    listedOn: {cost: "2026-12-21"},
     release: code + "/releases/tag/v1.0.1", encoder: "MiniLM-L6-v2",
     verified: true
   };
@@ -3461,11 +3460,13 @@ function venueLabel(name){
   const rill = "https://github.com/sfjalk/RillRouter";
   sources["H-CAMR-MV"] = {
     venue: "@zhangansen", version: "v1.0.0", encoder: "MiniLM-L6-v2",
+    listedOn: {performance: "2026-12-23", cost: "2026-12-23"},
     code: hcam, release: hcam + "/releases/tag/v1.0.0",
     issue: {cost: github + "/issues/12", performance: github + "/issues/13"}
   };
   sources.RillRouter = {
     venue: "@sfjalk", version: "v1", encoder: "MiniLM-L6-v2",
+    listedOn: {performance: "2026-12-23"},
     code: rill, release: rill + "/releases/tag/v1", issue: github + "/issues/11"
   };
   marks["H-CAMR-MV"] = ["#158447", '<path d="M3 3h4v7h10V3h4v18h-4v-7H7v7H3z"/><path d="m12 6 6 6-6 6-6-6z"/><circle cx="12" cy="12" r="2" fill="white"/>'];
@@ -3591,6 +3592,7 @@ function venueLabel(name){
   const code = "https://github.com/sfjalk/LLMRouterBench-Submissions";
   sources[name] = {
     venue: "@sfjalk", version: "v1.0.0", encoder: "MiniLM-L6-v2",
+    listedOn: {cost: "2026-12-23"},
     code, release: code + "/releases/tag/rillrouter-c-v1.0.0", issue: github + "/issues/9"
   };
   marks[name] = marks.RillRouter;
@@ -3628,6 +3630,7 @@ function venueLabel(name){
   const code = "https://github.com/ZhangYiqun018/YiqunCascadeRouter";
   sources[name] = {
     venue: "@ZhangYiqun018",
+    listedOn: {performance: "2026-12-24"},
     version: "v1.1.0",
     get encoder() { return t("MiniLM-L6-v2 · Kev-4B code verifier · Cascade (2.96 calls/query)", "MiniLM-L6-v2 · 代码题使用 Kev-4B 验证器 · 级联路由（每题平均调用 2.96 次）"); },
     code, release: code + "/releases/tag/v1.1.0", issue: github + "/issues/17"
@@ -3636,6 +3639,41 @@ function venueLabel(name){
   data.performance.records.push(
     {"name":"YiqunCascadeRouter","group":"routers","config":"","avg":76.051525,"scores":[81.11,96.27,95.56,77.54,81.2,72.11,65.03,94.6,91.73,73.47,60.33,74.57,80.52,40.25,56.49],"gainR":77.053,"gainB":12.789,"gapO":17.474,"peak":false}
   );
+}
+
+// Only published router rows feed News. Each track keeps its own first listing date.
+function submissionNews() {
+  const groups = new Map();
+  const tracks = {performance: t("Performance", "性能"), cost: t("Performance–Cost", "性能与成本")};
+  for (const [track, label] of Object.entries(tracks)) {
+    const names = new Set(data[track].records.filter(r => r.group === "routers").map(r => r.name));
+    for (const name of names) {
+      const source = sources[name];
+      const issue = typeof source?.issue === "string" ? source.issue : source?.issue?.[track];
+      if (!issue) continue;
+      const date = source.listedOn?.[track] || "";
+      const author = source.venue;
+      const key = date + "/" + author;
+      if (!groups.has(key)) groups.set(key, {date, author, methods: new Map()});
+      const methods = groups.get(key).methods;
+      if (!methods.has(name)) methods.set(name, []);
+      methods.get(name).push({label, issue});
+    }
+  }
+  const dates = new Intl.DateTimeFormat("en-US", {year:"numeric", month:"short", day:"numeric", timeZone:"UTC"});
+  const newestFirst = (a, b) => (b.date || "9999").localeCompare(a.date || "9999");
+  return [...groups.values()].sort(newestFirst).map(({date, author, methods}) => {
+    const [year, month, day] = date.split("-");
+    const stamp = date ? `<time datetime="${date}">${t(dates.format(new Date(date)), `${year} 年 ${+month} 月 ${+day} 日`)}</time>`
+                       : `<span>${t("New", "最新")}</span>`;
+    const credit = author === "Huawei" ? t("the <b>Huawei</b> team", "<b>华为团队</b>") : `<b>${esc(author)}</b>`;
+    const items = [...methods].map(([name, refs]) => {
+      const method = refs.length === 1 ? link(refs[0].issue, esc(name)) : `<span>${esc(name)}</span>`;
+      const labels = refs.length === 1 ? `<span>${refs[0].label}</span>` : refs.map(r => link(r.issue, r.label)).join(t(" and ", "、"));
+      return t(`${method} (${labels})`, `${method}（${labels}）`);
+    });
+    return `<li>${stamp}<p>${t(`Thanks to ${credit} for submitting ${items.join(" and ")}.`, `感谢 ${credit} 提交 ${items.join(" 和 ")}。`)}</p></li>`;
+  }).join("");
 }
 
 glyphs.noPaper = '<path d="M5.8 2.8H14l6 6V17M14 3v6h6M4 7v12.2a2 2 0 0 0 2 2h11.7M2.5 2.5l19 19" stroke-width="1.65"/>';
