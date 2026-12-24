@@ -3627,9 +3627,9 @@ function venueLabel(name){
   const name = "YiqunCascadeRouter";
   const code = "https://github.com/ZhangYiqun018/YiqunCascadeRouter";
   sources[name] = {
-    get venue() { return t("Cascade · 2.96 calls/query", "级联 · 每题平均调用 2.96 次"); },
+    venue: "@ZhangYiqun018",
     version: "v1.1.0",
-    get encoder() { return t("MiniLM-L6-v2 · Kev-4B code verifier", "MiniLM-L6-v2 · 代码题使用 Kev-4B 验证器") + " · @ZhangYiqun018"; },
+    get encoder() { return t("MiniLM-L6-v2 · Kev-4B code verifier · Cascade (2.96 calls/query)", "MiniLM-L6-v2 · 代码题使用 Kev-4B 验证器 · 级联路由（每题平均调用 2.96 次）"); },
     code, release: code + "/releases/tag/v1.1.0", issue: github + "/issues/17"
   };
   marks[name] = ["#5146C2", '<path d="M2 3h5l5 7 5-7h5l-8 11v7h-4v-7z"/>'];
